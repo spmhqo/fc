@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Proposed Foundation Course to Curriculum Designer</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.05rem,5.4vw,3.4rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.inputs-panel{display:grid;gap:20px;margin-bottom:28px;padding:24px 26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.input-group{display:grid;gap:10px}
+.input-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.input-label{color:var(--gold-light);font-family:Manrope,sans-serif;font-size:.96rem;font-weight:700}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;border:1px solid rgba(191,208,233,.24);border-radius:9px;color:var(--text);background:rgba(255,255,255,.04);font:600 .8rem "DM Sans",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.reset-btn:hover{background:rgba(217,189,131,.14);border-color:rgba(217,189,131,.45);transform:translateY(-1px)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:2px}
+.dynamic-input{width:100%;min-height:92px;padding:14px 16px;border:1px solid rgba(191,208,233,.18);border-radius:12px;color:#fff;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.65;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.dynamic-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,189,131,.16)}
+.dynamic-input::placeholder{color:#6f7e95}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.inputs-panel{padding:18px 17px;border-radius:16px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Proposed Foundation Course to Curriculum Designer</h1>
+<p class="subtitle">(title to structure)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="inputs-panel" aria-label="Dynamic inputs">
+<div class="input-group">
+<div class="input-header">
+<label class="input-label" for="courseTitleInput">Proposed Foundation Course</label>
+<button class="reset-btn" type="button" data-reset="courseTitleInput">Reset</button>
+</div>
+<textarea class="dynamic-input" id="courseTitleInput" rows="2" placeholder="[content title]"></textarea>
+</div>
+
+<div class="input-group">
+<div class="input-header">
+<label class="input-label" for="courseThesisInput">Foundation Course Thesis</label>
+<button class="reset-btn" type="button" data-reset="courseThesisInput">Reset</button>
+</div>
+<textarea class="dynamic-input" id="courseThesisInput" rows="4" placeholder="[Provide the central thesis, underlying proposition, intended learning direction or fundamental idea of the proposed Foundation Course.]"></textarea>
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Proposed Foundation Course Analysis</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Prompt #2</h2><span class="card-kicker">Foundation Course Thesis Summary</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">03</span><div><h2 class="card-title">Prompt #3</h2><span class="card-kicker">Curriculum Structure Designer</span></div></div>
+<pre class="prompt-content" id="prompt3"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt3"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #3</span></button></div>
+</article>
+</section>
+
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+
+<script>
+const DEFAULT_TITLE = "[content title]";
+const DEFAULT_THESIS = "[Provide the central thesis, underlying proposition, intended learning direction or fundamental idea of the proposed Foundation Course.]";
+
+const courseTitleInput = document.getElementById("courseTitleInput");
+const courseThesisInput = document.getElementById("courseThesisInput");
+
+function buildPrompts() {
+  const titleVal = courseTitleInput.value.trim() || DEFAULT_TITLE;
+  const thesisVal = courseThesisInput.value.trim() || DEFAULT_THESIS;
+
+  const prompt1 = `Treat "${titleVal}" as both the title and central thesis of the proposed Online Foundation Course.
+
+Identify and explain the underlying proposition, fundamental idea, intended learning direction, and core educational purpose of the course.`;
+
+  const prompt2 = `Please summarise your previous answer and present it as the content of an AI prompt input field titled "FOUNDATION COURSE THESIS".`;
+
+  const prompt3 = `TASK
+
+Please review the Proposed Foundation Course and its Thesis provided below and develop a comprehensive, beginner-friendly Online Foundation Course Curriculum Structure based on the proposed course.
+
+USER INPUT
+
+PROPOSED FOUNDATION COURSE
+
+${titleVal}
+
+FOUNDATION COURSE THESIS
+
+${thesisVal}
+
+CONTEXT
+
+ধরুন, একজন সাধারণ মানুষ একটি প্রোডাক্ট বা প্রম্পট কিনেছেন। তিনি সংশ্লিষ্ট কাজ বা Activity সম্পর্কে সম্পূর্ণ নতুন। তাঁর কোনও উল্লেখযোগ্য Technical Knowledge, Practical Experience বা পূর্ববর্তী ধারণা নেই।
+
+তিনি প্রথমবারের মতো এই কাজটি বুঝতে এবং সম্পাদন করতে চাইছেন। কিন্তু তিনি জানেন না:
+
+- মূল কাজটি আসলে কী এবং কেন করতে হয়।
+- কাজটি সম্পাদনের জন্য কী কী বিষয় জানা প্রয়োজন।
+- মূল কাজটির সঙ্গে অন্য কোন কোন Activities অঙ্গাঙ্গিভাবে জড়িত।
+- কাজটি সম্পাদনের আগে কী কী প্রস্তুতি দরকার।
+- কাজটি কীভাবে সম্পাদন করতে হয়।
+- কাজটি সম্পন্ন হলে কী ধরনের Result পাওয়া যায়।
+- সেই Result কীভাবে বুঝতে, মূল্যায়ন করতে এবং বাস্তবে কাজে লাগাতে হয়।
+- মূল কাজটি ও তার সংশ্লিষ্ট Activities সম্পর্কে আরও বিস্তারিত জানতে হলে কী কী শিখতে হবে এবং কোথা থেকে শুরু করতে হবে।
+
+এই পরিস্থিতিতে তাঁর এমন একটি Online Foundation Course প্রয়োজন, যা তাঁকে সংশ্লিষ্ট বিষয়টির একটি সুসংগঠিত, সামগ্রিক ও বাস্তবসম্মত ধারণা দেবে এবং পরবর্তী শেখার জন্য একটি পরিষ্কার Roadmap তৈরি করে দেবে।
+
+CORE LEARNING PHILOSOPHY
+
+The curriculum must be ACTIVITY-CENTRIC, not PRODUCT-CENTRIC.
+
+The product or prompt must be treated only as a supporting instrument that helps the learner perform the relevant Activity and achieve its intended Result.
+
+The primary learning focus must revolve around three interconnected dimensions:
+
+1. ACTIVITY
+
+- Identify and understand the Main Activity.
+- Explain its purpose, importance and practical context.
+- Identify the prerequisites and preparations required.
+- Explain the basic process and essential steps involved.
+- Identify and introduce all other activities that are directly or indirectly relevant to the Main Activity.
+- Explain how these Related Activities connect with, support, precede or follow the Main Activity.
+
+2. RESULT
+
+- Identify the expected Result of the Main Activity.
+- Explain what the Result represents and what it is intended to accomplish.
+- Introduce its essential characteristics and components.
+- Explain how to understand, interpret and evaluate the Result.
+- Establish what constitutes a usable or satisfactory Result.
+
+3. RESULT UTILISATION
+
+- Explain the practical utility and intended applications of the Result.
+- Identify where, when and how the Result can be used.
+- Introduce the subsequent activities that may depend on or build upon the Result.
+- Explain how the Result contributes to achieving the broader intended objective.
+
+NON-NEGOTIABLE PRINCIPLE: COMPLETE LEARNING LANDSCAPE
+
+A Foundation Course cannot teach every related subject, activity or skill in extensive detail. However, it must provide the learner with a clear and sufficiently complete picture of the entire learning landscape surrounding the Main Activity.
+
+Therefore:
+
+1. Identify and map all significant activities, processes, prerequisites, supporting functions and subsequent activities that are meaningfully connected to the Main Activity.
+
+2. Do not restrict the curriculum to the Main Activity alone. Give appropriate attention to other concerned activities that a beginner needs to know about to understand the complete process and its broader context.
+
+3. Explain the purpose, relevance, basic nature and relationship of each significant Related Activity with the Main Activity.
+
+4. Distinguish between:
+- What the learner must understand and practise at Foundation Level.
+  - What the learner only needs to become familiar with at Foundation Level.
+  - What requires further, specialised or advanced learning outside the scope of this course.
+
+5. Do not attempt to teach every Related Activity in detail. Instead, provide sufficient introductory knowledge so that the learner understands what each activity involves, why it matters, when it becomes necessary and what further knowledge or skills may be required.
+
+6. Identify important knowledge gaps that cannot reasonably be addressed within this Foundation Course and indicate the relevant areas of further learning.
+
+7. Ensure that no significant area of knowledge or activity is unintentionally overlooked merely because it falls outside the Main Activity.
+
+The learner must leave the course with a clear understanding of the Main Activity, its expected Result, the practical utility of that Result, and the broader network of related activities and knowledge required to work confidently in this field.
+
+A learner should not finish this course with an incomplete or misleading understanding of the subject simply because certain connected activities were not taught in detail.
+
+CURRICULUM DESIGN REQUIREMENTS
+
+1. Analyse the Proposed Foundation Course and its Thesis to understand the actual subject, purpose, intended learning direction and underlying proposition of the proposed course.
+
+2. Identify the Main Activity that the proposed course is intended to help the learner understand and perform.
+
+3. Map the complete ecosystem of activities and knowledge areas surrounding that Main Activity.
+
+4. Organise these activities into a logical learning sequence, considering prerequisites, dependencies, relationships and practical progression.
+
+5. Design the curriculum for a complete novice with no assumed technical or practical knowledge.
+
+6. Use simple, accessible language and introduce technical concepts only when necessary, with appropriate introductory explanations.
+
+7. Maintain a clear distinction between Foundation-Level Learning and Advanced-Level Learning.
+
+8. Keep the curriculum practical and relevant. Avoid unnecessary theoretical discussions and unrelated subjects.
+
+9. Do not introduce objectives, activities or learning outcomes that contradict the Proposed Foundation Course or its Thesis.
+
+10. Do not confuse the proposed course's central learning objective with the broader knowledge and practical activities that the learner needs to understand.
+
+ADDITIONAL CURRICULUM DESIGN REQUIREMENTS
+
+1. Comprehensive Activity Mapping
+
+Identify and categorise all significant activities associated with the Main Activity, wherever relevant:
+
+- Prerequisite Activities
+- Preparatory Activities
+- Core Activities
+- Supporting Activities
+- Complementary Activities
+- Subsequent Activities
+- Maintenance and Improvement Activities
+
+Do not force every category into the curriculum. Include only those that are genuinely relevant.
+
+2. Activity Relationships and Dependencies
+
+Explain the relationships and dependencies between the Main Activity and its Related Activities.
+
+Identify:
+
+- Which activities must be completed beforehand.
+- Which activities support or facilitate the Main Activity.
+- Which activities can be performed independently or alongside others.
+- Which activities depend on the Result of another activity.
+- Which activities logically follow the Main Activity.
+
+Organise these relationships into a coherent learning sequence.
+
+3. Activity-to-Result Mapping
+
+Where relevant, identify the expected Intermediate and Final Results associated with important activities.
+
+Explain how these results contribute to the broader intended objective and how one activity's result may become the input for another activity.
+
+4. Practical Learning Approach
+
+Where appropriate, incorporate:
+
+- Practical Examples
+- Step-by-Step Demonstrations
+- Sample Results or Outputs
+- Guided Practice
+- Simple Exercises
+- Common Mistakes and Their Solutions
+
+Use these learning methods to help complete beginners develop practical understanding rather than relying entirely on theoretical explanations.
+
+5. Knowledge Sources and Information Boundaries
+
+Use the Proposed Foundation Course and its Thesis as the primary sources for understanding the intended subject, purpose, learning direction and underlying proposition of the course.
+
+However, do not limit the identification of relevant activities and knowledge areas exclusively to information explicitly mentioned in the proposed course or its Thesis.
+
+Use sound domain knowledge to identify other genuinely relevant activities, prerequisites and supporting knowledge areas.
+
+Maintain a clear distinction between:
+
+- Information explicitly established by the Proposed Foundation Course and its Thesis.
+- General domain knowledge required to understand the Main Activity.
+- Reasonable assumptions or areas requiring verification.
+
+Never present an unverified assumption as an established fact.
+
+ADDITIONAL IMPLEMENTATION AND LEARNING PROGRESSION REQUIREMENTS
+
+1. Beginner Learning Progression
+
+Design the curriculum around the natural learning journey of a complete beginner.
+
+Where relevant, progressively guide the learner through:
+
+- Understanding what the Main Activity involves and why it matters.
+- Understanding the basic concepts and knowledge required.
+- Identifying the necessary prerequisites and preparations.
+- Understanding how the Main Activity is performed.
+- Developing the ability to perform the Main Activity through guided practical learning.
+- Understanding, evaluating and improving the Result.
+- Learning how to use the Result in relevant practical situations.
+- Understanding the subsequent activities and further learning requirements.
+
+Adapt this progression to the actual subject. Do not force an identical structure or sequence onto every course.
+
+2. Necessary Product or Prompt Operating Knowledge
+
+Where a product or prompt is involved in performing the Main Activity, include the essential operating knowledge required to use it effectively in that context.
+
+However:
+
+- Teach only the product-related instructions and operational knowledge necessary for performing the Main Activity.
+- Do not allow product features, interface instructions or operating procedures to dominate the curriculum.
+- Keep the broader Activity, Result and Result Utilisation as the primary learning focus.
+
+3. Result Evaluation and Improvement
+
+Where relevant, help learners understand how to determine whether an Intermediate or Final Result is usable and satisfactory.
+
+Introduce:
+
+- The essential characteristics of a satisfactory Result.
+- Common quality problems and mistakes.
+- Basic methods of checking and evaluating the Result.
+- When correction, improvement or repetition may be necessary.
+- The limitations of the Result and situations where additional expertise may be required.
+
+4. Appropriate Curriculum Depth and Scope
+
+Maintain comprehensive coverage without making the Foundation Course unnecessarily extensive.
+
+Include every significant learning area, but give each area only the depth justified by its relevance to the Foundation Course.
+
+Prioritise:
+
+- Essential understanding and practical capability for the Main Activity.
+- Sufficient introductory understanding of significant Related Activities.
+- Clear identification of subjects requiring specialised or advanced learning.
+
+Do not create separate modules or lessons merely to increase curriculum size.
+
+5. Source Attribution and Claim Integrity
+
+Treat the Proposed Foundation Course and its Thesis as the primary sources for understanding the intended subject, purpose, learning direction and central proposition of the proposed course.
+
+However, do not automatically treat every proposition or assumption in these inputs as an independently established fact.
+
+Use sound domain knowledge to identify and assess the activities, prerequisites, supporting knowledge and practical requirements necessary to develop a meaningful and sufficiently complete curriculum.
+
+Clearly distinguish between:
+
+- What is explicitly established by the Proposed Foundation Course and its Thesis.
+- What general domain knowledge establishes as relevant.
+- What remains a reasonable assumption or requires further verification.
+
+Maintain alignment with the proposed course's central thesis without allowing unverified assumptions to become established facts or introducing objectives that contradict its intended learning direction.
+
+ADDITIONAL REFINEMENTS
+
+1. Proposed Course and Thesis Consistency
+
+Before designing the curriculum, examine whether the Proposed Foundation Course and its Thesis are logically consistent with each other.
+
+If any significant ambiguity, contradiction or mismatch exists, identify it and explain its implications. Do not silently resolve fundamental conflicts by making unsupported assumptions. Seek clarification when the conflict materially affects the Main Activity or intended learning direction.
+
+2. Main Activity Identification
+
+Clearly distinguish the Main Activity from its Prerequisite, Preparatory, Supporting, Complementary and Subsequent Activities.
+
+Where the proposed course involves multiple interconnected activities, identify the central Main Activity based on the course's intended learning objective and Thesis. Briefly explain the reasoning behind the identification whenever necessary.
+
+3. Lesson Objective Quality
+
+Ensure that every Lesson Objective communicates a meaningful and identifiable learning outcome.
+
+Avoid vague objectives such as merely understanding or becoming familiar with a topic without specifying what the learner should understand, identify, explain, perform, evaluate or apply after completing the lesson.
+
+EXPECTED OUTPUT
+
+Develop a logically structured curriculum containing:
+
+1. Course Title
+2. Course Purpose and Objective
+3. Target Learner
+4. Prerequisites, if any
+5. Overall Learning Outcomes
+6. Complete Activity and Knowledge Area Map
+7. Module-wise Curriculum Structure
+8. Lesson Titles under each Module
+9. Brief Learning Objectives for each Lesson
+10. Foundation-Level vs Further-Learning Classification
+11. Further Learning Roadmap
+12. Expected Competencies and Capabilities After Course Completion
+
+FINAL QUALITY CHECK
+
+Before presenting the curriculum, verify that:
+
+- The Main Activity is adequately covered.
+- All significant Related Activities have been identified and appropriately addressed.
+- The relationship between the Main Activity and Related Activities is clear.
+- The expected Result and its practical utility are adequately covered.
+- The curriculum remains aligned with the Proposed Foundation Course and its Thesis.
+- The curriculum does not become a product-operation tutorial.
+- The scope remains appropriate for a Foundation Course.
+- Areas requiring further learning are clearly identified.
+- The overall curriculum provides a coherent and sufficiently complete learning picture for a complete beginner.
+
+The ultimate objective is not to make the learner an expert in every related activity.
+
+It is to ensure that the learner knows what the entire undertaking involves, understands the essential activities and their relationships, can begin performing the Main Activity, understands and uses its Result, and has a clear roadmap for acquiring any additional knowledge or skills required.`;
+
+  document.getElementById("prompt1").textContent = prompt1;
+  document.getElementById("prompt2").textContent = prompt2;
+  document.getElementById("prompt3").textContent = prompt3;
+}
+
+courseTitleInput.addEventListener("input", buildPrompts);
+courseThesisInput.addEventListener("input", buildPrompts);
+
+document.querySelectorAll("[data-reset]").forEach(button => {
+  button.addEventListener("click", () => {
+    const target = document.getElementById(button.dataset.reset);
+    if (target) {
+      target.value = "";
+      buildPrompts();
+      target.focus();
+    }
+  });
+});
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  temp.setAttribute("readonly", "");
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  const ok = document.execCommand("copy");
+  temp.remove();
+  if (!ok) throw new Error("Copy failed");
+}
+
+document.querySelectorAll("[data-copy]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const original = button.innerHTML;
+    try {
+      await copyText(document.getElementById(button.dataset.copy).textContent);
+      button.classList.add("copied");
+      button.innerHTML = "<span>✓</span><span>Copied to Clipboard!</span>";
+      setTimeout(() => {
+        button.innerHTML = original;
+        button.classList.remove("copied");
+      }, 2000);
+    } catch (error) {
+      button.innerHTML = "<span>Copy unavailable</span>";
+      setTimeout(() => {
+        button.innerHTML = original;
+      }, 2200);
+    }
+  });
+});
+
+buildPrompts();
+</script>
+</body>
+</html>
